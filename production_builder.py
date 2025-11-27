@@ -22,10 +22,6 @@ def extract_productions_from_reductions(action_table, item_sets):
                 except ValueError:
                     pass
     
-    if not reduction_states:
-        print("WARNING: No reductions found in ACTION table")
-        return {}
-    
     # For each reduction number, find the production
     for reduction_num in sorted(reduction_states.keys()):
         states = reduction_states[reduction_num]
@@ -48,8 +44,7 @@ def extract_productions_from_reductions(action_table, item_sets):
             if found:
                 break
         
-        if not found:
-            print(f"WARNING: Could not find production for r{reduction_num}")
+
     
     # Display extracted productions
     print("\n=== EXTRACTED PRODUCTIONS ===")

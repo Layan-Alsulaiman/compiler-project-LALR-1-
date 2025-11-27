@@ -9,10 +9,7 @@ def print_LALR_table(LALR_action, LALR_goto):
     headers = ["State"] + all_terminals + all_nonterminals
     rows = []
 
-    def state_sort_key(name):
-        return [int(x) for x in name.split(",")]
-
-    for state in sorted(LALR_action.keys(), key=state_sort_key):
+    for state in sorted(LALR_action.keys(), key=int):
         row = [state]
 
         for t in all_terminals:

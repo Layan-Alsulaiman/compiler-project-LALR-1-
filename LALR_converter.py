@@ -10,8 +10,8 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
     LALR_goto = {}
     conflicts = []
 
-    # 1. Get all merged state names ("4,11", "5,12", ...)
-    merged_names = sorted(set(merged_states.values()), key=lambda x: [int(v) for v in x.split(",")])
+    # 1. Get all merged state names
+    merged_names = sorted(set(merged_states.values()), key=int)
 
     # 2. Create empty rows for each merged state
     for m in merged_names:
