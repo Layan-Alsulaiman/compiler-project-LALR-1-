@@ -2,7 +2,7 @@ from input_reader import read_LR1_item_sets, read_LR1_tables
 from state_merger import merge_LR_states
 from LALR_converter import create_LALR_tables
 from table_print import print_LALR_table
-from lalr_generic_parser import run_LALR_parser_generic
+from LALR_generic_parser import run_LALR_parser_generic
 from production_builder import extract_productions_from_reductions
 
 print("\n========== LALR(1) CONVERSION PROGRAM ==========\n")

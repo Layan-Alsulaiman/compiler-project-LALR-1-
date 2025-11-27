@@ -1,4 +1,4 @@
-# lalr_generic_parser.py
+# LALR_generic_parser.py
 
 def tokenize_general(input_string, terminals):
     """
@@ -25,7 +25,7 @@ def tokenize_general(input_string, terminals):
     return tokens
 
 
-def run_LALR_parser_generic(lalr_action, lalr_goto, productions, input_string, terminals):
+def run_LALR_parser_generic(LALR_action, LALR_goto, productions, input_string, terminals):
     """
     General-purpose LALR(1) parser.
     Takes:
@@ -34,7 +34,7 @@ def run_LALR_parser_generic(lalr_action, lalr_goto, productions, input_string, t
       - extracted productions,
       - terminals list,
       - input string (no spaces).
-    Prints classic: Stack | Input | Action
+    Prints Stack | Input | Action
     """
 
     tokens = tokenize_general(input_string, terminals)
@@ -48,12 +48,12 @@ def run_LALR_parser_generic(lalr_action, lalr_goto, productions, input_string, t
         state = stack[-1]
         lookahead = tokens[pointer]
 
-        action = lalr_action.get(state, {}).get(lookahead, "")
+        action = LALR_action.get(state, {}).get(lookahead, "")
 
         print(" ".join(stack), "\t\t", " ".join(tokens[pointer:]), "\t\t", action)
 
         if action == "":
-            print("ERROR: no ACTION entry. Reject.")
+            print("ERROR: no ACTION entry. input rejected :(")
             return
 
         # SHIFT
@@ -67,12 +67,12 @@ def run_LALR_parser_generic(lalr_action, lalr_goto, productions, input_string, t
         # REDUCE
         if action.startswith("r"):
             rule_num = int(action[1:])
-            lhs, rhs = productions[rule_num]
-            rhs_len = len(rhs)
+            left_side, right_side = productions[rule_num]
+            right_side_len = len(right_side)
 
-            # FIX 1: Handle empty productions (rhs_len = 0)
-            # FIX 2: Check if we have enough items to pop
-            items_to_pop = rhs_len * 2
+            #Handle empty productions (right_side_len = 0)
+            #Check if we have enough items to pop
+            items_to_pop = right_side_len * 2
             
             if items_to_pop > len(stack) - 1:  # -1 because we need to keep at least state 0
                 print(f"ERROR: Stack underflow. Cannot pop {items_to_pop} items from stack of size {len(stack)}")
@@ -82,21 +82,21 @@ def run_LALR_parser_generic(lalr_action, lalr_goto, productions, input_string, t
             for _ in range(items_to_pop):
                 stack.pop()
 
-            # FIX 3: After popping, the top of stack should be a STATE, not a symbol
+            #After popping, the top of stack should be a STATE, not a symbol
             after_state = stack[-1]
             
-            goto_state = lalr_goto.get(after_state, {}).get(lhs, "")
+            goto_state = LALR_goto.get(after_state, {}).get(left_side, "")
 
             if goto_state == "":
-                print(f"ERROR: missing GOTO[{after_state}, {lhs}]")
-                print(f"Available GOTO entries for state {after_state}: {lalr_goto.get(after_state, {})}")
+                print(f"ERROR: missing GOTO[{after_state}, {left_side}]")
+                print(f"Available GOTO entries for state {after_state}: {LALR_goto.get(after_state, {})}")
                 return
 
-            stack.append(lhs)
+            stack.append(left_side)
             stack.append(goto_state)
             continue
 
         # ACCEPT
         if action == "acc":
-            print("ACCEPTED.")
+            print("input accepted :)")
             return

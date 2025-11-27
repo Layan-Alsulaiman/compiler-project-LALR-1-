@@ -36,12 +36,12 @@ def extract_productions_from_reductions(action_table, item_sets):
             if state not in item_sets:
                 continue
             
-            for (lhs, rhs, dot_pos) in item_sets[state]:
+            for (left_side, right_side, dot_pos) in item_sets[state]:
                 # A complete item has the dot at the end
-                if dot_pos == len(rhs):
+                if dot_pos == len(right_side):
                     # Store this production if not already found
                     if reduction_num not in productions:
-                        productions[reduction_num] = (lhs, rhs[:])  # Make a copy of rhs
+                        productions[reduction_num] = (left_side, right_side[:])  # Make a copy of right_side
                         found = True
                         break
             
@@ -54,9 +54,9 @@ def extract_productions_from_reductions(action_table, item_sets):
     # Display extracted productions
     print("\n=== EXTRACTED PRODUCTIONS ===")
     for num in sorted(productions.keys()):
-        lhs, rhs = productions[num]
-        rhs_str = ' '.join(rhs) if rhs else 'ε'
-        print(f"r{num}: {lhs} -> {rhs_str}")
+        left_side, right_side = productions[num]
+        right_side_str = ' '.join(right_side) if right_side else 'ε'
+        print(f"r{num}: {left_side} -> {right_side_str}")
     print()
     
     return productions
@@ -76,10 +76,10 @@ def extract_productions(item_sets):
         
         for (left, right, dot) in state_items:
             if dot == len(right):
-                rhs_tuple = tuple(right)
-                if (left, rhs_tuple) not in seen:
-                    seen.add((left, rhs_tuple))
-                    productions[count] = (left, list(rhs_tuple))
+                right_side_tuple = tuple(right)
+                if (left, right_side_tuple) not in seen:
+                    seen.add((left, right_side_tuple))
+                    productions[count] = (left, list(right_side_tuple))
                     count += 1
 
     return productions

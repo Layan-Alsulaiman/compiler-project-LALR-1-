@@ -30,7 +30,7 @@ def parse_item(item_string):
     # Get the . position
     dot_position = tokens.index(".")
 
-    # Remove dot → produce clean RHS
+    # Remove dot → produce clean right side
     processed_right_side = [t for t in tokens if t != "."]
 
     return left_side, processed_right_side, dot_position
