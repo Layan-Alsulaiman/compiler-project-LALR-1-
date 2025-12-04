@@ -33,31 +33,32 @@ def run_LALR_parser(LALR_action, LALR_goto, productions, input_string, terminals
       - extracted productions,
       - terminals list,
       - input string (no spaces).
-    Prints Stack | Input | Action
+    Prints Stack | Input | Action | Output
     """
 
     tokens = tokenize_general(input_string, terminals)
     stack = ["0"]
     pointer = 0
 
-    print("\nStack\t\t\tInput\t\t\tAction")
-    print("---------------------------------------------")
+    print("\nStack\t\t\tInput\t\t\tAction\t\tOutput")
+    print("-------------------------------------------------------------------------")
 
     while True:
         state = stack[-1]
         lookahead = tokens[pointer]
 
         action = LALR_action.get(state, {}).get(lookahead, "")
-
-        print(" ".join(stack), "\t\t", " ".join(tokens[pointer:]), "\t\t", action)
+        output = ""
 
         if action == "":
+            print(f"{' '.join(stack):<23} {' '.join(tokens[pointer:]):<23} {action:<15} {output}")
             print("ERROR: no ACTION entry. input rejected :(")
             return
 
         # SHIFT
         if action.startswith("s"):
             new_state = action[1:]
+            print(f"{' '.join(stack):<23} {' '.join(tokens[pointer:]):<23} {action:<15} {output}")
             stack.append(lookahead)
             stack.append(new_state)
             pointer += 1
@@ -68,6 +69,12 @@ def run_LALR_parser(LALR_action, LALR_goto, productions, input_string, terminals
             rule_num = int(action[1:])
             left_side, right_side = productions[rule_num]
             right_side_len = len(right_side)
+
+            # Format the production for output
+            right_side_str = ' '.join(right_side) if right_side else 'ε'
+            output = f"{left_side} -> {right_side_str}"
+
+            print(f"{' '.join(stack):<23} {' '.join(tokens[pointer:]):<23} {action:<15} {output}")
 
             #Handle empty productions (right_side_len = 0)
             #Check if we have enough items to pop
@@ -97,5 +104,6 @@ def run_LALR_parser(LALR_action, LALR_goto, productions, input_string, terminals
 
         # ACCEPT
         if action == "acc":
+            print(f"{' '.join(stack):<23} {' '.join(tokens[pointer:]):<23} {action:<15} {output}")
             print("input accepted :)")
             return
