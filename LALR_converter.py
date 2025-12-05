@@ -29,45 +29,44 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
         for old in old_states:
             if old not in action_LR1:
                 continue
+       for symbol, action in action_LR1[old].items():
 
-            for symbol, action in action_LR1[old].items():
-
-                #5.  Convert shift target from old names to merged names
-                if action.startswith("s"):
+     #5.  Convert shift target from old names to merged names
+         if action.startswith("s"):
                     target_old = action[1:]
                     target_new = merged_states[target_old]
                     action_new = "s" + target_new
-                else:
+        else:
                     action_new = action  
 
-                #6. Conflict check
-                if symbol in LALR_action[merged_name] and LALR_action[merged_name][symbol] != action_new:
+     #6. Conflict check
+        if symbol in LALR_action[merged_name] and LALR_action[merged_name][symbol] != action_new:
                     conflicts.append(
                         f"Conflict in ACTION[{merged_name}, {symbol}]: "
                         f"{LALR_action[merged_name][symbol]} vs {action_new}"
                     )
-                else:
+        else:
                     LALR_action[merged_name][symbol] = action_new
 
     # 7. Build GOTO rows similarly
-    for merged_name, old_states in reverse_map.items():
+      for merged_name, old_states in reverse_map.items():
 
         for old in old_states:
             if old not in goto_LR1:
                 continue
 
-            for nonterminal, target_old in goto_LR1[old].items():
-
+      for nonterminal, target_old in goto_LR1[old].items():
                 target_new = merged_states[target_old]
 
-                # 8. Conflict check
-                if nonterminal in LALR_goto[merged_name] and LALR_goto[merged_name][nonterminal] != target_new:
+     # 8. Conflict check
+      if nonterminal in LALR_goto[merged_name] and LALR_goto[merged_name][nonterminal] != target_new:
                     conflicts.append(
                         f"Conflict in GOTO[{merged_name}, {nonterminal}]: "
                         f"{LALR_goto[merged_name][nonterminal]} vs {target_new}"
                     )
-                else:
+      else:
                     LALR_goto[merged_name][nonterminal] = target_new
 
     return LALR_action, LALR_goto, conflicts
+
 
