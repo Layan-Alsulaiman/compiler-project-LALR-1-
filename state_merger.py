@@ -8,7 +8,7 @@ def merge_LR_states(item_sets):
 
     for state, items in item_sets.items():
 
-        # 2. Build a normalized core: left, right, dot tuples sorted for this state
+        # 2. Build a core: left, right, dot tuples sorted for this state
         core = tuple(sorted((left, tuple(right), dot) for (left, right, dot) in items))
 
         if core not in core_groups:
@@ -31,3 +31,4 @@ def merge_LR_states(item_sets):
 
     # 5. Return the mapping from old LR1 states to merged LALR1 states
     return merged_states
+
