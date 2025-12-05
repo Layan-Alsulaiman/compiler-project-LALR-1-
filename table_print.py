@@ -12,7 +12,7 @@ def print_LALR_table(LALR_action, LALR_goto):
     headers = ["State"] + all_terminals + all_nonterminals
     rows = []
 
-    for state in sorted(LALR_action.keys(), key=int):
+    for state in sorted(LALR_action.keys(), key=lambda name: [int(x) for x in name.split(",")]):
         row = [state]
 
         for t in all_terminals:

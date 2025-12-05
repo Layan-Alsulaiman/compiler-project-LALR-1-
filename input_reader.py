@@ -1,6 +1,6 @@
 from item_parser import parse_item
 
-# This function reads the LR1 item sets I0,.. In from the user.
+# This function reads the LR1 item sets I0, .., In from the user.
 # The user enters all items for each state separated by commas.
 # The function keeps asking for items until the user types 'done'.
 # Every item is parsed using parse_item() and all states are stored in a dictionary.
@@ -8,12 +8,12 @@ from item_parser import parse_item
 def read_LR1_item_sets():
   
     print("Enter the LR(1) items for each state.")
-    print("Write ALL items for each state separated by commas.")
+    print("Write all items for each state separated by commas.")
 
     item_sets = {}
     state_index = 0
 
-    # 1. Keep reading states I0, I1.. until the user types 'done'
+    # 1. Keep reading states I0, .., In until the user types 'done'
     while True:
         state_name = f"I{state_index}"
         print(f"Enter {state_name} or type 'done' to stop:")
@@ -39,7 +39,7 @@ def read_LR1_item_sets():
             # 6. Parse each item using the parser we created
             parsed = parse_item(item)
             if parsed is None:
-                # 7. If parsing fails, stop the program immediately
+                # 7. If parsing fails stop the program immediately
                 print("Stoping program..")
                 exit()
             
@@ -66,7 +66,7 @@ def read_LR1_tables():
 
     # 1. Read ACTION entries until the user types 'done'
     while True:
-        line = input("Enter ACTION entry or type 'done' to stop:").strip()
+        line = input("Enter ACTION entry or type 'done' to stop: ").strip()
         
         # 2. Stop reading ACTION table when the user types 'done'
         if line.lower() == "done":
@@ -76,7 +76,7 @@ def read_LR1_tables():
         if line == "":
             continue
 
-        # 4. Split the input into three parts: state, terminal, action
+        # 4. Split the input into three parts: state terminal action
         parts = line.split()
         if len(parts) != 3:
             print("Wrong format. Use: state terminal action")
@@ -109,7 +109,7 @@ def read_LR1_tables():
         if line == "":
             continue
 
-        # 10. Split the input into three parts: state, nonterminal, target
+        # 10. Split the input into three parts: state nonterminal target
         parts = line.split()
         if len(parts) != 3:
             print("Wrong format. Use: state nonterminal target")

@@ -32,22 +32,25 @@ def extract_productions_from_reductions(action_table, item_sets):
         found = False
         # 5. Look for a complete item (dot at the end) inside one of the states
         for state in states:
-            if state not in item_sets:
-                continue
+            original_states = state.split(',')
+    
+            for original_state in original_states:
+                if original_state not in item_sets:
+                  continue
             
-            for (left_side, right_side, dot_pos) in item_sets[state]:
+                for (left_side, right_side, dot_pos) in item_sets[original_state]:
 
-                # 6. Completed item means dot at the end of RHS
-                if dot_pos == len(right_side):
+                    # 6. Completed item means dot at the end of RHS
+                    if dot_pos == len(right_side):
 
-                    # 7. Store the production only once for each reduction number
-                    if reduction_num not in productions:
-                        productions[reduction_num] = (left_side, right_side[:])
-                        found = True
-                        break
+                        # 7. Store the production only once for each reduction number
+                         if reduction_num not in productions:
+                            productions[reduction_num] = (left_side, right_side[:])
+                            found = True
+                            break
             
-            if found:
-                break
+                if found:
+                 break
 
     # 8. Print all extracted productions for debugging and verification
     print("\n=== EXTRACTED PRODUCTIONS ===")

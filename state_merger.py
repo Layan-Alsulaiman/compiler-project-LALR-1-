@@ -23,7 +23,7 @@ def merge_LR_states(item_sets):
 
         ordered = sorted(states, key=int)
         # Use the lowest state number as the merged name
-        merged_name = ordered[0]
+        merged_name = ",".join(ordered)
 
         # 4. Map every old state in this group to the merged state name
         for s in ordered:

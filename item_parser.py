@@ -4,7 +4,6 @@
 # The function extracts the left side, the right side symbols and the dot position and returns those values as a tuple.
 def parse_item(item_string):
 
-
     # 1. Check if it has ->
     if "->" not in item_string:
         print("Missing '->' in item")
