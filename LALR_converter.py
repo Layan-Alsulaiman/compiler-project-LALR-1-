@@ -18,7 +18,7 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
         LALR_action[m] = {}
         LALR_goto[m] = {}
 
-    # 3. Reverse index: merged_name → list of old states
+    # 3. Reverse index: merged_name to list of old states
     reverse_map = {}
     for old, new in merged_states.items():
         reverse_map.setdefault(new, []).append(old)
@@ -32,15 +32,15 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
 
             for symbol, action in action_LR1[old].items():
 
-                # Convert shift target from old names → merged names
+                #5.  Convert shift target from old names to merged names
                 if action.startswith("s"):
                     target_old = action[1:]
                     target_new = merged_states[target_old]
                     action_new = "s" + target_new
                 else:
-                    action_new = action  # reduce or acc
+                    action_new = action  
 
-                # Conflict check
+                #6. Conflict check
                 if symbol in LALR_action[merged_name] and LALR_action[merged_name][symbol] != action_new:
                     conflicts.append(
                         f"Conflict in ACTION[{merged_name}, {symbol}]: "
@@ -49,7 +49,7 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
                 else:
                     LALR_action[merged_name][symbol] = action_new
 
-    # 5. Build GOTO rows similarly
+    # 7. Build GOTO rows similarly
     for merged_name, old_states in reverse_map.items():
 
         for old in old_states:
@@ -60,7 +60,7 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
 
                 target_new = merged_states[target_old]
 
-                # Conflict check
+                # 8. Conflict check
                 if nonterminal in LALR_goto[merged_name] and LALR_goto[merged_name][nonterminal] != target_new:
                     conflicts.append(
                         f"Conflict in GOTO[{merged_name}, {nonterminal}]: "
