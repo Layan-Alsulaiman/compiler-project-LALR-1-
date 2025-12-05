@@ -1,6 +1,9 @@
 # Printing using tabulate for clear output
 from tabulate import tabulate
-
+# This function prints the combined LALR1 ACTION and GOTO tables.
+# It collects all terminals from the ACTION table and all nonterminals from the GOTO table.
+# It builds one row per state and one column per symbol terminal ,nonterminal
+# The final table is displayed using tabulate in a clear grid format.
 def print_LALR_table(LALR_action, LALR_goto):
 
     all_terminals = sorted({t for row in LALR_action.values() for t in row})
@@ -21,4 +24,5 @@ def print_LALR_table(LALR_action, LALR_goto):
         rows.append(row)
 
     print("\n================ LALR(1) TABLE ================\n")
+
     print(tabulate(rows, headers=headers, tablefmt="fancy_grid"))
