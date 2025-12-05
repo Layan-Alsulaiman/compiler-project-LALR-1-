@@ -54,7 +54,7 @@ def run_LALR_parser(LALR_action, LALR_goto, productions, input_string, terminals
     # 4. If there is no ACTION entry print an error and reject the input
         if action == "":
             print(f"{' '.join(stack):<23} {' '.join(tokens[pointer:]):<23} {action:<15} {output}")
-            print("ERROR: no ACTION entry. input rejected :(")
+            print("input rejected :(")
             return
        
 
@@ -85,7 +85,7 @@ def run_LALR_parser(LALR_action, LALR_goto, productions, input_string, terminals
 
     # 9. Check that the stack has enough entries to pop
             if items_to_pop > len(stack) - 1:  
-                print(f"ERROR: Stack underflow. Cannot pop {items_to_pop} items from stack of size {len(stack)}")
+                print(f"Stack underflow. Cannot pop {items_to_pop} items from stack of size {len(stack)}")
                 return
 
     # 10. Pop symbols and states for the RHS from the stack
@@ -99,7 +99,7 @@ def run_LALR_parser(LALR_action, LALR_goto, productions, input_string, terminals
             goto_state = LALR_goto.get(after_state, {}).get(left_side, "")
 
             if goto_state == "":
-                print(f"ERROR: missing GOTO[{after_state}, {left_side}]")
+                print(f"missing GOTO[{after_state}, {left_side}]")
                 print(f"Available GOTO entries for state {after_state}: {LALR_goto.get(after_state, {})}")
                 return
             
