@@ -4,7 +4,7 @@ from item_parser import parse_item
 # The user enters all items for each state separated by commas.
 # The function keeps asking for items until the user types 'done'.
 # Every item is parsed using parse_item() and all states are stored in a dictionary.
-# If any item is invalid the program stops immediately.
+# If the format is wrong, the entry is skipped and an error message is printed.
 def read_LR1_item_sets():
   
     print("Enter the LR(1) items for each state.")
@@ -126,3 +126,4 @@ def read_LR1_tables():
 
     # 13. Return tables as a (ACTION, GOTO)
     return action_table, goto_table
+
