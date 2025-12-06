@@ -22,7 +22,7 @@ def merge_LR_states(item_sets):
     for core, states in core_groups.items():
 
         ordered = sorted(states, key=int)
-        # Use the lowest state number as the merged name
+        # Name the merged state in this forumla state,state
         merged_name = ",".join(ordered)
 
         # 4. Map every old state in this group to the merged state name
@@ -31,4 +31,5 @@ def merge_LR_states(item_sets):
 
     # 5. Return the mapping from old LR1 states to merged LALR1 states
     return merged_states
+
 
