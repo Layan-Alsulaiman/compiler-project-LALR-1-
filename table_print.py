@@ -6,8 +6,18 @@ from tabulate import tabulate
 # The final table is displayed using tabulate in a clear grid format. 
 def print_LALR_table(LALR_action, LALR_goto):
 
-    all_terminals = sorted({t for row in LALR_action.values() for t in row})
-    all_nonterminals = sorted({n for row in LALR_goto.values() for n in row})
+    all_terminals = []
+    for row in LALR_action.values():
+     for t in row:
+        if t not in all_terminals:
+            all_terminals.append(t)
+
+    all_nonterminals = []
+    for row in LALR_goto.values():
+     for n in row:
+        if n not in all_nonterminals:
+            all_nonterminals.append(n)
+
 
     headers = ["State"] + all_terminals + all_nonterminals
     rows = []
@@ -26,4 +36,5 @@ def print_LALR_table(LALR_action, LALR_goto):
     print("\n================ LALR(1) TABLE ================\n")
 
     print(tabulate(rows, headers=headers, tablefmt="fancy_grid"))
+
 
