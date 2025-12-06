@@ -10,20 +10,20 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
     LALR_goto = {}
     conflicts = []
 
-    # 1. Get all merged state names
+    # Get all merged state names
     merged_names = sorted(set(merged_states.values()), key=lambda name: [int(x) for x in name.split(",")])
 
-    # 2. Create empty rows for each merged state
+    # Create empty rows for each merged state
     for m in merged_names:
         LALR_action[m] = {}
         LALR_goto[m] = {}
 
-    # 3. Reverse index: merged_name to list of old states
+    # Reverse index: merged_name to list of old states
     reverse_map = {}
     for old, new in merged_states.items():
         reverse_map.setdefault(new, []).append(old)
 
-    # 4. Build ACTION rows by merging all grouped states
+    # Build ACTION rows by merging all grouped states
     for merged_name, old_states in reverse_map.items():
 
         for old in old_states:
@@ -31,7 +31,7 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
                 continue
             for symbol, action in action_LR1[old].items():
 
-                #5.  Convert shift target from old names to merged names
+                # Convert shift target from old names to merged names
                 if action.startswith("s"):
                     target_old = action[1:]
                     target_new = merged_states[target_old]
@@ -39,7 +39,7 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
                 else:
                     action_new = action  
 
-                #6. Conflict check
+                # Conflict check
                 if symbol in LALR_action[merged_name] and LALR_action[merged_name][symbol] != action_new:
                     conflicts.append(
                         f"Conflict in ACTION[{merged_name}, {symbol}]: "
@@ -48,7 +48,7 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
                 else:
                     LALR_action[merged_name][symbol] = action_new
 
-    # 7. Build GOTO rows similarly
+    # Build GOTO rows similarly
     for merged_name, old_states in reverse_map.items():
 
         for old in old_states:
@@ -58,7 +58,7 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
             for nonterminal, target_old in goto_LR1[old].items():
                 target_new = merged_states[target_old]
 
-                 # 8. Conflict check
+                 # Conflict check
                 if nonterminal in LALR_goto[merged_name] and LALR_goto[merged_name][nonterminal] != target_new:
                     conflicts.append(
                         f"Conflict in GOTO[{merged_name}, {nonterminal}]: "
