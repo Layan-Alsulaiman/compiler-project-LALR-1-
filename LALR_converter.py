@@ -57,16 +57,10 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
 
             for nonterminal, target_old in goto_LR1[old].items():
                 target_new = merged_states[target_old]
-
-                 # Conflict check
-                if nonterminal in LALR_goto[merged_name] and LALR_goto[merged_name][nonterminal] != target_new:
-                    conflicts.append(
-                        f"Conflict in GOTO[{merged_name}, {nonterminal}]: "
-                        f"{LALR_goto[merged_name][nonterminal]} vs {target_new}"
-                    )
-                else:
-                    LALR_goto[merged_name][nonterminal] = target_new
+                
+                LALR_goto[merged_name][nonterminal] = target_new
 
     return LALR_action, LALR_goto, conflicts
+
 
 
