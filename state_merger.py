@@ -18,7 +18,7 @@ def merge_LR_states(item_sets):
 
     merged_states = {}
 
-    # For each core group, choose the smallest state number as the merged name
+    
     for core, states in core_groups.items():
 
         ordered = sorted(states, key=int)
@@ -31,5 +31,6 @@ def merge_LR_states(item_sets):
 
     # Return the mapping from old LR1 states to merged LALR1 states
     return merged_states
+
 
 
