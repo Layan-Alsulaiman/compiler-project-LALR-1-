@@ -7,16 +7,24 @@ from tabulate import tabulate
 def print_LALR_table(LALR_action, LALR_goto):
 
     all_terminals = []
+    dollar = None
     for row in LALR_action.values():
      for t in row:
+        if t == "$":
+           dollar = "$"
+           continue
         if t not in all_terminals:
             all_terminals.append(t)
+    
+    if dollar:
+         all_terminals.append(dollar)
 
     all_nonterminals = []
     for row in LALR_goto.values():
      for n in row:
         if n not in all_nonterminals:
             all_nonterminals.append(n)
+
 
 
     headers = ["State"] + all_terminals + all_nonterminals
@@ -36,5 +44,3 @@ def print_LALR_table(LALR_action, LALR_goto):
     print("\n================ LALR(1) TABLE ================\n")
 
     print(tabulate(rows, headers=headers, tablefmt="fancy_grid"))
-
-
