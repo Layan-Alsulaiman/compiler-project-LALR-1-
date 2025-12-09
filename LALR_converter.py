@@ -21,7 +21,12 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
     # Reverse index: merged_name to list of old states
     reverse_map = {}
     for old, new in merged_states.items():
-        reverse_map.setdefault(new, []).append(old)
+
+        if new not in reverse_map:
+          reverse_map[new] = []
+
+        reverse_map[new].append(old)
+
 
     # Build ACTION rows by merging all grouped states
     for merged_name, old_states in reverse_map.items():
@@ -29,7 +34,7 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
         for old in old_states:
             if old not in action_LR1:
                 continue
-            for symbol, action in action_LR1[old].items():
+            for terminal, action in action_LR1[old].items():
 
                 # Convert shift target from old names to merged names
                 if action.startswith("s"):
@@ -40,13 +45,13 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
                     action_new = action  
 
                 # Conflict check
-                if symbol in LALR_action[merged_name] and LALR_action[merged_name][symbol] != action_new:
+                if terminal in LALR_action[merged_name] and LALR_action[merged_name][terminal] != action_new:
                     conflicts.append(
-                        f"Conflict in ACTION[{merged_name}, {symbol}]: "
-                        f"{LALR_action[merged_name][symbol]} vs {action_new}"
+                        f"Conflict in ACTION[{merged_name}, {terminal}]: "
+                        f"{LALR_action[merged_name][terminal]} vs {action_new}"
                     )
                 else:
-                    LALR_action[merged_name][symbol] = action_new
+                    LALR_action[merged_name][terminal] = action_new
 
     # Build GOTO rows similarly
     for merged_name, old_states in reverse_map.items():
@@ -61,6 +66,3 @@ def create_LALR_tables(action_LR1, goto_LR1, merged_states):
                 LALR_goto[merged_name][nonterminal] = target_new
 
     return LALR_action, LALR_goto, conflicts
-
-
-

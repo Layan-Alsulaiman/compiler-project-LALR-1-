@@ -53,12 +53,6 @@ while True:
     if user_string.lower() == "done":
         break
 
-    run_LALR_parser(
-        LALR_action,
-        LALR_goto,
-        productions,
-        user_string,
-        terminals
-    )
+    run_LALR_parser( LALR_action, LALR_goto, productions, user_string, terminals )
 
 print("\nProgram finished.\n")

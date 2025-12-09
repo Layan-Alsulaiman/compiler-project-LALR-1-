@@ -9,7 +9,7 @@ def parse_item(item_string):
         print("Missing '->' in item")
         return None
 
-    left_side, unprocessed_right_side = item_string.split("->", 1)
+    left_side, unprocessed_right_side = item_string.split("->")
     left_side = left_side.strip()
 
     # Split right hand side into symbols

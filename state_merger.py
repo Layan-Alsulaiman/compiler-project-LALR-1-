@@ -1,6 +1,6 @@
 # This function merges LR1 states that have the same LR0 core.
 # States that share same core are combined into one LALR1 state.
-# The merged state uses the lowest numbered state as its name .
+# The merged state names uses this forumla state,state.
 def merge_LR_states(item_sets):
 
     # Group LR0 cores and collect all states that share same core
